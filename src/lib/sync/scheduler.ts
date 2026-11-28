@@ -1,9 +1,28 @@
 import cron, { type ScheduledTask } from "node-cron";
+import { prisma } from "@/lib/prisma";
 import { syncVodafoneCampaigns } from "./campaign-sync";
 
 const globalForScheduler = globalThis as unknown as {
   campaignCronTask: ScheduledTask | undefined;
 };
+
+const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+
+async function syncIfStaleOnStartup(): Promise<void> {
+  try {
+    const latest = await prisma.campaignSyncLog.findFirst({
+      where: { status: { in: ["SUCCESS", "PARTIAL"] } },
+      orderBy: { finishedAt: "desc" },
+    });
+
+    const lastTime = latest?.finishedAt?.getTime() ?? 0;
+    if (Date.now() - lastTime > SIX_HOURS_MS) {
+      await syncVodafoneCampaigns();
+    }
+  } catch (error) {
+    console.error("[CampaignScheduler] Startup stale check failed:", error);
+  }
+}
 
 export function startCampaignSyncScheduler(): void {
   if (globalForScheduler.campaignCronTask) {
@@ -15,11 +34,13 @@ export function startCampaignSyncScheduler(): void {
     return;
   }
 
+  void syncIfStaleOnStartup();
+
   globalForScheduler.campaignCronTask = cron.schedule(expression, async () => {
     try {
       await syncVodafoneCampaigns();
     } catch (error) {
-      console.error("[CampaignScheduler] Sync failed:", error);
+      console.error("[CampaignScheduler] Scheduled sync failed:", error);
     }
   });
 }

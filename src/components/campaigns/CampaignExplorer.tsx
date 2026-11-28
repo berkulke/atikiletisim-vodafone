@@ -203,6 +203,7 @@ export function CampaignExplorer({
               <img
                 src={selectedCampaign.imageUrl}
                 alt={selectedCampaign.title}
+                referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
               <button
