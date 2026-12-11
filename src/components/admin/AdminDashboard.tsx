@@ -372,6 +372,7 @@ export function AdminDashboard({ initialUser }: { initialUser: AdminUser | null 
   const [productSearch, setProductSearch] = useState("");
 
   const [syncing, setSyncing] = useState(false);
+  const [syncingCatalog, setSyncingCatalog] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -578,6 +579,32 @@ export function AdminDashboard({ initialUser }: { initialUser: AdminUser | null 
       pushToast("err", "Senkronizasyon isteği başarısız");
     } finally {
       setSyncing(false);
+    }
+  };
+
+  const handleSyncCatalogNow = async () => {
+    setSyncingCatalog(true);
+    try {
+      const res = await fetch("/api/products/sync", { method: "POST" });
+      const data = (await res.json()) as {
+        fetchedCount: number;
+        createdCount: number;
+        updatedCount: number;
+        errors?: string[];
+      };
+      if (!res.ok) {
+        pushToast("err", data.errors?.[0] ?? "Katalog senkronizasyonu başarısız");
+      } else {
+        pushToast(
+          "ok",
+          `Vodafone tarife & cihazları güncellendi: ${data.fetchedCount} çekildi, ${data.createdCount} yeni, ${data.updatedCount} güncellendi.`
+        );
+      }
+      await loadAll();
+    } catch {
+      pushToast("err", "Katalog senkronizasyon isteği başarısız");
+    } finally {
+      setSyncingCatalog(false);
     }
   };
 
@@ -1382,6 +1409,15 @@ export function AdminDashboard({ initialUser }: { initialUser: AdminUser | null 
                       className="rounded-xl border border-neutral-300 pl-8 pr-3 py-2 text-xs outline-none focus:border-[#e60000]"
                     />
                   </div>
+                  <button
+                    type="button"
+                    disabled={syncingCatalog}
+                    onClick={handleSyncCatalogNow}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs font-bold text-[#0d0d0d] hover:bg-neutral-50 disabled:opacity-60"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 text-[#e60000] ${syncingCatalog ? "animate-spin" : ""}`} />
+                    <span>{syncingCatalog ? "Çekiliyor..." : "Vodafone'dan Çek"}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => {

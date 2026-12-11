@@ -20,6 +20,7 @@ export function serializeProduct(p: Product): ProductDto {
         : {},
     imageUrl: p.imageUrl,
     stock: p.stock,
+    source: p.source,
     isFeatured: p.isFeatured,
     isActive: p.isActive,
   };

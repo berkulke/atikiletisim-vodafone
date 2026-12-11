@@ -20,6 +20,7 @@ export interface ProductDto {
   specs: Record<string, string | number | boolean>;
   imageUrl: string;
   stock: number;
+  source?: "VODAFONE_SYNC" | "ADMIN_MANUAL";
   isFeatured: boolean;
   isActive?: boolean;
 }
@@ -81,6 +82,8 @@ export function ProductCard({ product }: { product: ProductDto }) {
             <img
               src={product.imageUrl}
               alt={product.title}
+              referrerPolicy="no-referrer"
+              loading="lazy"
               className="max-h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
