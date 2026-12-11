@@ -79,19 +79,21 @@ export async function getSiteSettings(): Promise<SiteSettingsDto> {
 export async function getPublishedNavPages(): Promise<
   Array<{ id: string; slug: string; title: string; showInHeader: boolean; showInFooter: boolean }>
 > {
-  try {
-    return await prisma.customPage.findMany({
-      where: { isPublished: true },
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        showInHeader: true,
-        showInFooter: true,
-      },
-      orderBy: { createdAt: "asc" },
-    });
-  } catch {
-    return [];
-  }
+  return getOrSetCache("nav_pages:published", 300, async () => {
+    try {
+      return await prisma.customPage.findMany({
+        where: { isPublished: true },
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          showInHeader: true,
+          showInFooter: true,
+        },
+        orderBy: { createdAt: "asc" },
+      });
+    } catch {
+      return [];
+    }
+  });
 }

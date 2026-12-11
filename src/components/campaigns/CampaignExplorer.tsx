@@ -26,6 +26,7 @@ export function CampaignExplorer({
   const [activeTag, setActiveTag] = useState("Tümü");
   const [query, setQuery] = useState("");
   const [selectedCampaign, setSelectedCampaign] = useState<CampaignDto | null>(null);
+  const [visibleCount, setVisibleCount] = useState(24);
 
   const availableTags = useMemo(() => {
     const tagSet = new Set<string>(["Tümü"]);
@@ -87,6 +88,7 @@ export function CampaignExplorer({
                   onClick={() => {
                     setActiveCategory(tab.slug);
                     setActiveTag("Tümü");
+                    setVisibleCount(24);
                   }}
                   className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     active
@@ -160,15 +162,28 @@ export function CampaignExplorer({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((campaign) => (
-              <CampaignCard
-                key={campaign.id}
-                campaign={campaign}
-                onSelect={(c) => setSelectedCampaign(c)}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.slice(0, visibleCount).map((campaign) => (
+                <CampaignCard
+                  key={campaign.id}
+                  campaign={campaign}
+                  onSelect={(c) => setSelectedCampaign(c)}
+                />
+              ))}
+            </div>
+            {filtered.length > visibleCount && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 24)}
+                  className="rounded-full border border-neutral-300 bg-white px-7 py-3 text-sm font-bold text-[#0d0d0d] hover:border-[#e60000] hover:text-[#e60000] transition-colors shadow-sm"
+                >
+                  Daha Fazla Göster ({filtered.length - visibleCount} kampanya kaldı)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 

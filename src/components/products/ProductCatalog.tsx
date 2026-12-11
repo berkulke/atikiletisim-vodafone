@@ -24,6 +24,7 @@ export function ProductCatalog({
   const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState(initialQuery);
   const [sortBy, setSortBy] = useState<"featured" | "price_asc" | "price_desc">("featured");
+  const [visibleCount, setVisibleCount] = useState(24);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -66,7 +67,10 @@ export function ProductCatalog({
             <button
               key={c.key}
               type="button"
-              onClick={() => setCategory(c.key)}
+              onClick={() => {
+                setCategory(c.key);
+                setVisibleCount(24);
+              }}
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 category === c.key
                   ? "bg-[#e60000] text-white"
@@ -114,11 +118,24 @@ export function ProductCatalog({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {filtered.slice(0, visibleCount).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          {filtered.length > visibleCount && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 24)}
+                className="rounded-full border border-neutral-300 bg-white px-7 py-3 text-sm font-bold text-[#0d0d0d] hover:border-[#e60000] hover:text-[#e60000] transition-colors shadow-sm"
+              >
+                Daha Fazla Göster ({filtered.length - visibleCount} ürün kaldı)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

@@ -116,7 +116,7 @@ export async function syncVodafoneCampaigns(): Promise<SyncResultSummary> {
       },
     });
 
-    await invalidateCacheKeys(["home:campaigns:v1"]);
+    await invalidateCacheKeys(["home:campaigns:v1", "campaigns:all:v1"]);
 
     return {
       logId: log.id,
@@ -136,7 +136,7 @@ export async function syncVodafoneCampaigns(): Promise<SyncResultSummary> {
         finishedAt: new Date(),
       },
     });
-    await invalidateCacheKeys(["home:campaigns:v1"]);
+    await invalidateCacheKeys(["home:campaigns:v1", "campaigns:all:v1"]);
 
     return {
       logId: log.id,

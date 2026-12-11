@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { serializeProduct } from "@/lib/serializers";
+import { getOrSetCache } from "@/lib/redis";
 import { ProductCatalog } from "@/components/products/ProductCatalog";
 
 async function ProductsContent({
@@ -14,11 +15,13 @@ async function ProductsContent({
 
   let products: ReturnType<typeof serializeProduct>[] = [];
   try {
-    const dbProducts = await prisma.product.findMany({
-      where: { isActive: true },
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+    products = await getOrSetCache("products:all:v1", 120, async () => {
+      const dbProducts = await prisma.product.findMany({
+        where: { isActive: true },
+        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      });
+      return dbProducts.map(serializeProduct);
     });
-    products = dbProducts.map(serializeProduct);
   } catch {
     // Database fallback
   }

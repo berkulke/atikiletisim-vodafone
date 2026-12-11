@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { serializeProduct } from "@/lib/serializers";
+import { getOrSetCache } from "@/lib/redis";
 import { FiberApplicationView } from "@/components/home-internet/FiberApplicationView";
 
 export const metadata: Metadata = {
@@ -16,11 +17,13 @@ async function FiberApplicationContent() {
 
   let packages: ReturnType<typeof serializeProduct>[] = [];
   try {
-    const dbProducts = await prisma.product.findMany({
-      where: { isActive: true, category: "HOME_INTERNET" },
-      orderBy: [{ isFeatured: "desc" }, { price: "asc" }],
+    packages = await getOrSetCache("home_internet:packages:v1", 120, async () => {
+      const dbProducts = await prisma.product.findMany({
+        where: { isActive: true, category: "HOME_INTERNET" },
+        orderBy: [{ isFeatured: "desc" }, { price: "asc" }],
+      });
+      return dbProducts.map(serializeProduct);
     });
-    packages = dbProducts.map(serializeProduct);
   } catch {
     // Database may not be available during build
   }

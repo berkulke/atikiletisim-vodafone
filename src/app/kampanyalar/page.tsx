@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { serializeCampaign } from "@/lib/serializers";
+import { getOrSetCache } from "@/lib/redis";
 import { CampaignExplorer } from "@/components/campaigns/CampaignExplorer";
 
 async function CampaignsContent({
@@ -13,21 +14,15 @@ async function CampaignsContent({
   const params = await searchParamsPromise;
 
   let campaigns: ReturnType<typeof serializeCampaign>[] = [];
-  let lastSyncTime: string | null = null;
 
   try {
-    const [dbCampaigns, latestLog] = await Promise.all([
-      prisma.campaign.findMany({
+    campaigns = await getOrSetCache("campaigns:all:v1", 120, async () => {
+      const dbCampaigns = await prisma.campaign.findMany({
         where: { isActive: true },
         orderBy: [{ isFeatured: "desc" }, { source: "desc" }, { updatedAt: "desc" }],
-      }),
-      prisma.campaignSyncLog.findFirst({
-        where: { status: { in: ["SUCCESS", "PARTIAL"] } },
-        orderBy: { finishedAt: "desc" },
-      }),
-    ]);
-    campaigns = dbCampaigns.map(serializeCampaign);
-    lastSyncTime = latestLog?.finishedAt ? latestLog.finishedAt.toISOString() : null;
+      });
+      return dbCampaigns.map(serializeCampaign);
+    });
   } catch {
     // Database fallback if not initialized
   }
@@ -36,7 +31,6 @@ async function CampaignsContent({
     <CampaignExplorer
       initialCampaigns={campaigns}
       initialCategory={params.category || "all"}
-      lastSyncTime={lastSyncTime}
     />
   );
 }

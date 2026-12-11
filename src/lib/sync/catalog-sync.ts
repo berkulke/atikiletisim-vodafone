@@ -76,7 +76,7 @@ export async function syncVodafoneCatalog(): Promise<CatalogSyncSummary> {
     }
   }
 
-  await invalidateCacheKeys(["home:products:v1"]);
+  await invalidateCacheKeys(["home:products:v1", "products:all:v1", "home_internet:packages:v1"]);
 
   return {
     fetchedCount: products.length,
