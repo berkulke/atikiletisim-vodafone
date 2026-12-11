@@ -7,7 +7,7 @@ const CARDS = [
     icon: Zap,
     title: "5G & Fiber Hızında",
     description: "Türkiye'nin dört bir yanında kesintisiz mobil ve fiber ev interneti deneyimi.",
-    href: "/urunler?category=HOME_INTERNET",
+    href: "/evde-internet-fiber-basvuru",
   },
   {
     icon: Truck,

@@ -25,7 +25,7 @@ const QUICK_ACTIONS = [
   {
     label: "Ev İnterneti",
     sub: "1000 Mbps Fiber",
-    href: "/urunler?category=HOME_INTERNET",
+    href: "/evde-internet-fiber-basvuru",
     icon: Wifi,
   },
   {

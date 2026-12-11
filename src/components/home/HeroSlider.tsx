@@ -35,8 +35,8 @@ const SLIDES = [
     title: "Vodafone Ev İnterneti ile 30 Gün İade Garantisi",
     subtitle:
       "Mobil faturalı müşterilere özel ek indirim ve ücretsiz kurulum avantajıyla fiber dünyasına adım atın.",
-    ctaLabel: "Ev İnterneti Paketleri",
-    ctaHref: "/urunler?category=HOME_INTERNET",
+    ctaLabel: "Ev İnterneti Başvurusu",
+    ctaHref: "/evde-internet-fiber-basvuru",
     secondaryLabel: "Ev İnterneti Kampanyaları",
     secondaryHref: "/kampanyalar?category=ev-interneti-kampanyalari",
     accent: "from-[#0d0d0d] via-[#003b46] to-[#007c92]",

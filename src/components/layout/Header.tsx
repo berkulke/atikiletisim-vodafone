@@ -26,7 +26,7 @@ export interface NavPageItem {
 
 const STATIC_NAV_LINKS = [
   { label: "Mobil", href: "/urunler?category=TARIFF" },
-  { label: "Ev İnterneti", href: "/urunler?category=HOME_INTERNET" },
+  { label: "Ev İnterneti", href: "/evde-internet-fiber-basvuru" },
   { label: "Telefonlar & Cihazlar", href: "/urunler?category=DEVICE" },
   { label: "Kampanyalar", href: "/kampanyalar", highlight: true },
   { label: "Blog", href: "/blog" },

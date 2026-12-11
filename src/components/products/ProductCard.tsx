@@ -6,6 +6,7 @@ import { Check, ShoppingBag, Sparkles } from "lucide-react";
 import { useCart, type PurchaseMode } from "@/context/CartContext";
 import { formatTry } from "@/lib/slug";
 import { TariffCard } from "./TariffCard";
+import { HomeInternetCard } from "./HomeInternetCard";
 
 export interface ProductDto {
   id: string;
@@ -36,6 +37,9 @@ const CATEGORY_LABELS: Record<ProductDto["category"], string> = {
 export function ProductCard({ product }: { product: ProductDto }) {
   if (product.category === "TARIFF") {
     return <TariffCard product={product} />;
+  }
+  if (product.category === "HOME_INTERNET") {
+    return <HomeInternetCard product={product} />;
   }
 
   return <StandardProductCard product={product} />;

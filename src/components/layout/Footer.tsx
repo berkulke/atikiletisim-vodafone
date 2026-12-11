@@ -70,8 +70,8 @@ export function Footer({
                 </Link>
               </li>
               <li>
-                <Link href="/urunler?category=HOME_INTERNET" className="text-neutral-400 hover:text-white">
-                  Ev İnterneti
+                <Link href="/evde-internet-fiber-basvuru" className="text-neutral-400 hover:text-white">
+                  Ev İnterneti &amp; Fiber Başvuru
                 </Link>
               </li>
               <li>
