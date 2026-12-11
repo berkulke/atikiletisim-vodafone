@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, ShoppingBag, Sparkles } from "lucide-react";
 import { useCart, type PurchaseMode } from "@/context/CartContext";
 import { formatTry } from "@/lib/slug";
+import { TariffCard } from "./TariffCard";
 
 export interface ProductDto {
   id: string;
@@ -33,6 +34,14 @@ const CATEGORY_LABELS: Record<ProductDto["category"], string> = {
 };
 
 export function ProductCard({ product }: { product: ProductDto }) {
+  if (product.category === "TARIFF") {
+    return <TariffCard product={product} />;
+  }
+
+  return <StandardProductCard product={product} />;
+}
+
+function StandardProductCard({ product }: { product: ProductDto }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
 

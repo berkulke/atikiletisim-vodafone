@@ -6,6 +6,7 @@ import { ArrowLeft, Check, ShieldCheck, ShoppingBag, Truck } from "lucide-react"
 import { useCart, type PurchaseMode } from "@/context/CartContext";
 import { formatTry } from "@/lib/slug";
 import type { ProductDto } from "./ProductCard";
+import { TariffCard } from "./TariffCard";
 
 export function ProductDetailClient({ product }: { product: ProductDto }) {
   const { addItem } = useCart();
@@ -34,6 +35,37 @@ export function ProductDetailClient({ product }: { product: ProductDto }) {
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
+
+  if (product.category === "TARIFF") {
+    return (
+      <div className="mx-auto max-w-[960px] px-4 py-10">
+        <Link
+          href="/urunler?category=TARIFF"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#596069] hover:text-[#e60000] mb-6"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Tüm Tarifelere Dön</span>
+        </Link>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 items-start">
+          <div className="md:col-span-5">
+            <TariffCard product={product} />
+          </div>
+          <div className="md:col-span-7 rounded-2xl bg-white p-6 sm:p-8 vdf-card-shadow border border-neutral-200/80 space-y-4">
+            <h1 className="text-2xl font-extrabold text-[#0d0d0d]">{product.title}</h1>
+            <p className="text-sm text-[#1f2328] leading-relaxed">{product.description}</p>
+            <div className="grid grid-cols-2 gap-3 pt-2">
+              {Object.entries(product.specs).map(([k, v]) => (
+                <div key={k} className="rounded-xl bg-[#f8f9fb] border border-neutral-200/70 px-3.5 py-2.5 text-xs">
+                  <span className="block text-[#596069]">{k}</span>
+                  <span className="font-bold text-[#0d0d0d]">{String(v)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-10">
@@ -110,7 +142,7 @@ export function ProductDetailClient({ product }: { product: ProductDto }) {
                   }`}
                 >
                   <p className="text-xs font-semibold text-[#666666]">
-                    {product.category === "TARIFF" || product.category === "HOME_INTERNET"
+                    {product.category === "HOME_INTERNET"
                       ? "Aylık Sabit Ücret"
                       : "Peşin Fiyat"}
                   </p>
