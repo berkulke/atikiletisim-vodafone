@@ -66,47 +66,44 @@ export function CookieConsentBanner({ cookiebotId }: { cookiebotId?: string }) {
         <div
           role="dialog"
           aria-label="Çerez Tercihleri"
-          className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 rounded-2xl bg-[#0d0d0d] text-white p-5 shadow-2xl border border-white/15"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl z-50 rounded-2xl bg-[#0d0d0d]/95 backdrop-blur-md text-white px-5 py-3.5 shadow-2xl border border-white/15"
         >
-          <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e60000] text-white">
-              <Cookie className="h-5 w-5" />
-            </span>
-            <div className="space-y-2 text-xs leading-relaxed">
-              <p className="text-sm font-extrabold text-white">
-                Çerez Kullanımı ve Gizlilik (KVKK)
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#e60000] text-white">
+                <Cookie className="h-4 w-4" />
+              </span>
+              <p className="text-xs text-neutral-200 leading-snug">
+                <strong className="text-white">Çerez Kullanımı:</strong> Deneyiminizi iyileştirmek ve sepetinizi korumak için çerezler kullanıyoruz.
               </p>
-              <p className="text-neutral-300">
-                Deneyiminizi iyileştirmek, sepetinizi korumak ve kampanyaları kişiselleştirmek için çerezler kullanıyoruz.
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    saveConsent({ necessary: true, analytics: true, marketing: true })
-                  }
-                  className="rounded-full bg-[#e60000] px-4 py-2 text-xs font-bold text-white hover:bg-[#bd0000]"
-                >
-                  Tümünü Kabul Et
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    saveConsent({ necessary: true, analytics: false, marketing: false })
-                  }
-                  className="rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10"
-                >
-                  Sadece Zorunlular
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setManageOpen(true)}
-                  className="inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold text-neutral-300 hover:text-white"
-                >
-                  <Settings2 className="h-3.5 w-3.5" />
-                  <span>Tercihler</span>
-                </button>
-              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  saveConsent({ necessary: true, analytics: true, marketing: true })
+                }
+                className="rounded-full bg-[#e60000] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#bd0000]"
+              >
+                Kabul Et
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  saveConsent({ necessary: true, analytics: false, marketing: false })
+                }
+                className="rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/10"
+              >
+                Reddet
+              </button>
+              <button
+                type="button"
+                onClick={() => setManageOpen(true)}
+                aria-label="Çerez Tercihleri"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-neutral-300 hover:text-white"
+              >
+                <Settings2 className="h-3.5 w-3.5" />
+              </button>
             </div>
           </div>
         </div>

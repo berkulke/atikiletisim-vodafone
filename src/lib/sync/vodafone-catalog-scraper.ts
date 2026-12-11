@@ -178,7 +178,10 @@ export function parseVodafoneDevicesHtml(html: string): ScrapedProduct[] {
   $('a[href*="/faturaya-ek/"][href*="/p/"]').each((index, el) => {
     const link = $(el);
     const href = link.attr("href") || "";
-    const container = link.closest("div[class*='card'], div[class*='Card'], .swiper-slide, li, div").parent();
+    const matchedCard = link.closest(
+      "div[class*='card'], div[class*='Card'], div[class*='product'], div[class*='Product'], .swiper-slide, li"
+    );
+    const container = matchedCard.length ? matchedCard : link.parent();
     const cardText = (link.text() + " " + container.text()).replace(/\s+/g, " ").trim();
 
     const img = link.find("img").first().length
@@ -187,16 +190,19 @@ export function parseVodafoneDevicesHtml(html: string): ScrapedProduct[] {
     const imgSrc = img.attr("src") || img.attr("data-src") || "";
 
     const altTitle = img.attr("alt")?.replace(/\s+/g, " ").trim() || "";
-    const headingTitle = container
-      .find("h2, h3, h4, strong, p")
-      .first()
-      .text()
-      .replace(/\s+/g, " ")
-      .trim();
+    const headingEl = container.find("h2, h3, h4, strong, [class*='title'], [class*='Title'], [class*='name'], [class*='Name']").first();
+    const headingTitle = headingEl.text().replace(/\s+/g, " ").trim();
 
-    const rawTitle = (headingTitle.length > 4 ? headingTitle : altTitle)
+    const rawCandidate = altTitle.length > 4 && /iphone|samsung|xiaomi|redmi|oppo|tecno|vivo|realme|honor|huawei|ipad|watch|buds/i.test(altTitle)
+      ? altTitle
+      : headingTitle.length > 4
+        ? headingTitle
+        : altTitle;
+
+    const rawTitle = rawCandidate
       .replace(/x\d+\s*Ay\s*/gi, "")
       .replace(/Promocode.*$/i, "")
+      .replace(/^(Apple|Samsung|Xiaomi|Redmi|OPPO|Tecno|Vivo|Realme|Honor|Huawei)(?=[A-Za-z0-9])/i, "$1 ")
       .trim();
 
     if (!rawTitle || rawTitle.length < 4 || !imgSrc) return;

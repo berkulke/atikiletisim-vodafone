@@ -56,104 +56,111 @@ export function HeroSlider() {
   const slide = SLIDES[active];
 
   return (
-    <section className={`relative overflow-hidden bg-gradient-to-br ${slide.accent} text-white transition-colors duration-500`}>
+    <section className="relative overflow-hidden bg-white border-b border-neutral-200/70">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-black/25 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(230,0,0,0.08),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(0,124,146,0.06),_transparent_55%)]"
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+      <div className="relative mx-auto max-w-[1280px] px-4 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase text-[#e60000]">
+              <Sparkles className="h-3.5 w-3.5" />
               <span>{slide.badge}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold leading-[1.12] tracking-tight text-balance">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight text-[#0d0d0d] text-balance">
               {slide.title}
             </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg text-white/90 leading-relaxed">
+            <p className="max-w-xl text-base sm:text-lg text-[#596069] leading-relaxed">
               {slide.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href={slide.ctaHref}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#e60000] shadow-lg shadow-black/20 hover:bg-neutral-100 transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-[#e60000] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/20 hover:bg-[#bd0000] transition-all hover:-translate-y-0.5"
               >
                 <span>{slide.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href={slide.secondaryHref}
-                className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0d0d0d] hover:border-[#0d0d0d] transition-colors"
               >
                 <span>{slide.secondaryLabel}</span>
               </Link>
             </div>
-          </div>
 
-          <div className="hidden lg:block lg:col-span-4">
-            <div className="rounded-3xl border border-white/15 bg-black/25 p-6 backdrop-blur-md space-y-4 shadow-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-white/75">
-                Atik İletişim Avantajları
-              </p>
-              <ul className="space-y-3 text-sm">
-                <li className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <span className="text-white/85">Faturaya Ek Ödeme</span>
-                  <span className="font-bold text-white">12 Aya Varan Taksit</span>
-                </li>
-                <li className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <span className="text-white/85">Teslimat</span>
-                  <span className="font-bold text-white">Ücretsiz Kurye</span>
-                </li>
-                <li className="flex items-center justify-between">
-                  <span className="text-white/85">Mağaza Ağı</span>
-                  <span className="font-bold text-white">Gaziantep 10 Şube</span>
-                </li>
-              </ul>
+            {/* Slide Indicators */}
+            <div className="flex items-center gap-4 pt-3">
+              <div className="flex items-center gap-2">
+                {SLIDES.map((s, index) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-label={`Slayt ${index + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      index === active ? "w-9 bg-[#e60000]" : "w-2 bg-neutral-300 hover:bg-neutral-400"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
+                  aria-label="Önceki slayt"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#0d0d0d] hover:border-[#0d0d0d] transition-colors"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActive((prev) => (prev + 1) % SLIDES.length)}
+                  aria-label="Sonraki slayt"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#0d0d0d] hover:border-[#0d0d0d] transition-colors"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Controls */}
-        <div className="mt-10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            {SLIDES.map((s, index) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-label={`Slayt ${index + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  index === active ? "w-9 bg-white" : "w-2 bg-white/40 hover:bg-white/75"
-                }`}
+          {/* Right Visual Bento Spotlight */}
+          <div className="lg:col-span-5">
+            <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${slide.accent} p-7 sm:p-8 text-white shadow-2xl`}>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/15 blur-2xl"
               />
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)}
-              aria-label="Önceki slayt"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white backdrop-blur-sm hover:bg-black/45 transition-colors"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setActive((prev) => (prev + 1) % SLIDES.length)}
-              aria-label="Sonraki slayt"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white backdrop-blur-sm hover:bg-black/45 transition-colors"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+              <p className="text-xs font-bold uppercase tracking-widest text-white/75">
+                Atik İletişim Ayrıcalıkları
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold leading-snug">
+                Vodafone Yetkili Satış &amp; İletişim Merkezi
+              </h2>
+              <div className="mt-6 space-y-3 text-sm">
+                <div className="flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="text-white/85">Faturaya Ek Ödeme</span>
+                  <span className="font-bold text-white">12 Aya Varan Taksit</span>
+                </div>
+                <div className="flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="text-white/85">Hızlı Teslimat</span>
+                  <span className="font-bold text-white">Ücretsiz Kurye</span>
+                </div>
+                <Link
+                  href="/subelerimiz"
+                  className="flex items-center justify-between rounded-2xl bg-white text-[#0d0d0d] px-4 py-3 font-bold hover:bg-neutral-100 transition-colors"
+                >
+                  <span>Gaziantep 10 Şubemiz</span>
+                  <ArrowRight className="h-4 w-4 text-[#e60000]" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </div>

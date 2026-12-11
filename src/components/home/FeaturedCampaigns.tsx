@@ -36,10 +36,58 @@ export function FeaturedCampaigns({ campaigns }: { campaigns: CampaignDto[] }) {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {campaigns.slice(0, 6).map((campaign) => (
-              <CampaignCard key={campaign.id} campaign={campaign} />
-            ))}
+          <div className="space-y-6">
+            {campaigns[0] && (
+              <Link
+                href={`/kampanyalar?highlight=${encodeURIComponent(campaigns[0].slug)}`}
+                className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl bg-[#0d0d0d] text-white shadow-xl"
+              >
+                <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-neutral-900">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={campaigns[0].imageUrl}
+                    alt={campaigns[0].title}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="lg:col-span-6 flex flex-col justify-between p-7 sm:p-10">
+                  <div>
+                    <span className="inline-flex items-center rounded-full bg-[#e60000] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                      {campaigns[0].categoryName}
+                    </span>
+                    <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold leading-tight group-hover:text-red-400 transition-colors">
+                      {campaigns[0].title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed line-clamp-3">
+                      {campaigns[0].summary}
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {campaigns[0].tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-neutral-200"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white">
+                      <span>Kampanyayı İncele</span>
+                      <ArrowRight className="h-4 w-4 text-[#e60000] transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            )}
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {campaigns.slice(1, 7).map((campaign) => (
+                <CampaignCard key={campaign.id} campaign={campaign} />
+              ))}
+            </div>
           </div>
         )}
       </div>
