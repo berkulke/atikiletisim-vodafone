@@ -90,7 +90,7 @@ export function parseVodafoneTariffHtml(
       slug: `tarife-${kind}-${slugifyTr(title)}-${rawId || index}`.slice(0, 110),
       title,
       subtitle: sectionTitle || (kind === "postpaid" ? "Vodafone Faturalı Tarife" : "Vodafone Faturasız Paket"),
-      description: `${title} — ${Object.values(specs).join(" • ")}. Vodafone Türkiye resmi tarife kataloğundan otomatik senkronize edilmiştir.`,
+      description: `${title} — ${Object.values(specs).join(" • ")}.`,
       category: "TARIFF",
       brand: sectionTitle.includes("Red")
         ? "Vodafone Red"

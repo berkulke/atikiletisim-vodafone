@@ -71,24 +71,13 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md shadow-[0_1px_0_rgba(15,23,42,0.06)]">
       {/* Top Utility Bar */}
       <div className="bg-[#0d0d0d] text-white text-xs">
         <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-2">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="font-semibold text-white border-b-2 border-[#e60000] pb-0.5"
-            >
-              Bireysel
-            </Link>
-            <Link
-              href="/urunler?category=TARIFF"
-              className="text-neutral-300 hover:text-white transition-colors"
-            >
-              Kurumsal
-            </Link>
-            <span className="hidden md:inline text-neutral-400">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[#e60000]" />
+            <span className="text-neutral-200 font-medium">
               {settings.tagline}
             </span>
           </div>
@@ -119,8 +108,8 @@ export function Header({
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 h-[68px]">
+      <div className="border-b border-neutral-200/80">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 h-[70px]">
           <div className="flex items-center gap-7">
             <Link
               href="/"
@@ -177,7 +166,7 @@ export function Header({
                 );
               })}
 
-              {/* Kurumsal Dropdown */}
+              {/* Mağazamız Dropdown */}
               <div className="relative group">
                 <button
                   type="button"
@@ -187,10 +176,10 @@ export function Header({
                       : "text-[#333333] hover:text-[#e60000]"
                   }`}
                 >
-                  <span>Kurumsal</span>
+                  <span>Mağazamız</span>
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full w-56 rounded-xl bg-white shadow-xl border border-neutral-200 py-2 z-50">
+                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full w-56 rounded-2xl bg-white shadow-xl border border-neutral-200/80 py-2 z-50">
                   {KURUMSAL_DROPDOWN.map((sub) => (
                     <Link
                       key={sub.href}
@@ -287,7 +276,7 @@ export function Header({
               </Link>
             ))}
             <div className="pt-2 pb-1 px-3 text-xs font-bold uppercase tracking-wider text-neutral-400">
-              Kurumsal
+              Mağazamız
             </div>
             {KURUMSAL_DROPDOWN.map((sub) => (
               <Link

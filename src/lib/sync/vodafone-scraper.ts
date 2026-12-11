@@ -206,7 +206,7 @@ export function parseVodafoneCampaignHtml(
       slug,
       title: rawTitle,
       summary: shortDesc,
-      description: `${shortDesc} Detaylı katılım koşulları ve geçerlilik bilgileri Vodafone Türkiye (${source.categoryName}) üzerinden otomatik olarak senkronize edilmiştir.`,
+      description: `${shortDesc} Detaylı katılım koşulları ve geçerlilik bilgileri için kampanya detaylarını inceleyebilirsiniz.`,
       imageUrl,
       targetUrl,
       categorySlug: source.categorySlug,

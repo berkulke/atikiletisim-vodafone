@@ -114,7 +114,7 @@ export function Footer({
 
           <div>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Kurumsal &amp; Blog
+              Atik İletişim &amp; Blog
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
@@ -171,7 +171,7 @@ export function Footer({
           </div>
           <div className="flex items-center gap-5">
             <span>{settings.workingHours}</span>
-            <span>Dinamik Kampanya Senkronizasyonu Aktif</span>
+            <span className="text-neutral-300">Vodafone Yetkili Satış &amp; İletişim Merkezi</span>
           </div>
         </div>
       </div>

@@ -50,14 +50,14 @@ export function ProductCatalog({
   }, [initialProducts, category, query, sortBy]);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-10">
+    <div className="mx-auto max-w-[1280px] px-4 py-12">
       <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#e60000]">
-          Vodafone Online Mağaza
-        </p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#0d0d0d]">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#0d0d0d]">
           Cihazlar, Tarifeler ve Ev İnterneti
         </h1>
+        <p className="mt-1.5 text-sm text-[#596069]">
+          İhtiyacınıza uygun cihazı, tarifeyi veya fiber internet paketini seçerek hemen sepete ekleyin.
+        </p>
       </div>
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">

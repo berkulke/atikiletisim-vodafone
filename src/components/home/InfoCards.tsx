@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck, Truck, Zap, RefreshCw } from "lucide-react";
+import { ShieldCheck, Truck, Zap, Sparkles } from "lucide-react";
 
 const CARDS = [
   {
@@ -16,9 +16,9 @@ const CARDS = [
     href: "/urunler?category=DEVICE",
   },
   {
-    icon: RefreshCw,
-    title: "Otomatik Kampanya Güncelleme",
-    description: "Vodafone Türkiye kampanyaları sistemimizde her zaman güncel olarak listelenir.",
+    icon: Sparkles,
+    title: "Her Zaman Güncel Fırsatlar",
+    description: "En avantajlı tarifeler, akıllı cihazlar ve size özel kampanyalar tek çatı altında.",
     href: "/kampanyalar",
   },
   {
@@ -31,7 +31,7 @@ const CARDS = [
 
 export function InfoCards() {
   return (
-    <section className="mx-auto max-w-[1280px] px-4 py-14">
+    <section className="mx-auto max-w-[1280px] px-4 py-16">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {CARDS.map((card) => {
           const Icon = card.icon;
@@ -39,13 +39,13 @@ export function InfoCards() {
             <Link
               key={card.title}
               href={card.href}
-              className="group rounded-xl bg-white p-6 vdf-card-shadow border border-neutral-100 transition-transform hover:-translate-y-1"
+              className="group rounded-2xl bg-white p-6 vdf-card-shadow border border-neutral-200/70 transition-all duration-200 hover:-translate-y-1 hover:border-[#e60000]/25"
             >
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#e60000] group-hover:bg-[#e60000] group-hover:text-white transition-colors">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50/90 text-[#e60000] group-hover:bg-[#e60000] group-hover:text-white transition-colors">
                 <Icon className="h-5 w-5" />
               </div>
               <h3 className="text-base font-bold text-[#0d0d0d]">{card.title}</h3>
-              <p className="mt-1.5 text-sm text-[#666666] leading-relaxed">
+              <p className="mt-1.5 text-sm text-[#596069] leading-relaxed">
                 {card.description}
               </p>
             </Link>

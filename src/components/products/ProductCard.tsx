@@ -62,10 +62,10 @@ export function ProductCard({ product }: { product: ProductDto }) {
   const specEntries = Object.entries(product.specs).slice(0, 3);
 
   return (
-    <div className="group flex flex-col justify-between rounded-xl bg-white p-5 vdf-card-shadow border border-neutral-100 transition-all duration-200 hover:-translate-y-1">
+    <div className="group flex flex-col justify-between rounded-2xl bg-white p-5 vdf-card-shadow border border-neutral-200/70 transition-all duration-200 hover:-translate-y-1 hover:border-[#e60000]/25">
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-semibold text-[#333333]">
+          <span className="inline-flex items-center rounded-full bg-[#f8f9fb] border border-neutral-200/80 px-2.5 py-1 text-[11px] font-semibold text-[#1f2328]">
             {CATEGORY_LABELS[product.category]}
           </span>
           {product.isFeatured && (
@@ -77,7 +77,7 @@ export function ProductCard({ product }: { product: ProductDto }) {
         </div>
 
         <Link href={`/urunler/${product.slug}`} className="block">
-          <div className="relative mb-4 flex h-44 items-center justify-center overflow-hidden rounded-lg bg-[#f8f8f8] p-3">
+          <div className="relative mb-4 flex h-44 items-center justify-center overflow-hidden rounded-xl bg-[#f8f9fb] p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={product.imageUrl}

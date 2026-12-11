@@ -5,14 +5,14 @@
   --vdf-red-dark: #990000;
   --vdf-red-hover: #bd0000;
   --vdf-charcoal: #0d0d0d;
-  --vdf-text: #333333;
-  --vdf-text-muted: #666666;
-  --vdf-bg-light: #f4f4f4;
+  --vdf-text: #1f2328;
+  --vdf-text-muted: #596069;
+  --vdf-bg-light: #f8f9fb;
   --vdf-bg-white: #ffffff;
   --vdf-green: #009900;
   --vdf-orange: #eb9700;
   --vdf-blue: #007c92;
-  --vdf-border: #e5e5e5;
+  --vdf-border: #e6e8ec;
 }
 
 @theme inline {
@@ -31,14 +31,24 @@ body {
   background-color: var(--vdf-bg-light);
   color: var(--vdf-text);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(230, 0, 0, 0.14);
+  color: #0d0d0d;
 }
 
 .vdf-card-shadow {
-  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 20px -4px rgba(15, 23, 42, 0.07);
 }
 
 .vdf-card-shadow:hover {
-  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.16);
+  box-shadow:
+    0 4px 8px rgba(15, 23, 42, 0.05),
+    0 18px 36px -8px rgba(15, 23, 42, 0.13);
 }
 
 .vdf-hero-gradient {
