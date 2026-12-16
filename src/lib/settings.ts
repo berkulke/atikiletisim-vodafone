@@ -34,8 +34,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDto = {
   siteUrl: "https://atikiletisim.com",
   logoUrl: "",
   faviconUrl: "",
-  phone: "+90 542 000 00 00",
-  whatsappPhone: "905420000000",
+  phone: "+90 542 591 11 11",
+  whatsappPhone: "905425911111",
   whatsappMessage:
     "Merhaba Atik İletişim, cihaz ve tarife kampanyaları hakkında bilgi almak istiyorum.",
   email: "iletisim@atikiletisim.com",

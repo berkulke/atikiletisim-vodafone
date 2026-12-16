@@ -86,19 +86,12 @@ export function Header({
                   className="h-10 w-auto max-w-[160px] object-contain"
                 />
               ) : (
-                <>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e60000] text-white font-black text-xl shadow-sm">
-                    {settings.brandName.charAt(0).toUpperCase()}
-                  </span>
-                  <div className="flex flex-col leading-none">
-                    <span className="text-[18px] font-extrabold tracking-tight text-[#0d0d0d]">
-                      {settings.brandName}
-                    </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-[#e60000]">
-                      vodafone
-                    </span>
-                  </div>
-                </>
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src="/atik-iletisim-logo-koyu.svg"
+                  alt={settings.brandName}
+                  className="h-10 w-auto max-w-[180px] object-contain"
+                />
               )}
             </Link>
 

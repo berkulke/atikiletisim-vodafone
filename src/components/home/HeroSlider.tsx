@@ -156,7 +156,7 @@ export function HeroSlider() {
                   href="/subelerimiz"
                   className="flex items-center justify-between rounded-2xl bg-white text-[#0d0d0d] px-4 py-3 font-bold hover:bg-neutral-100 transition-colors"
                 >
-                  <span>Gaziantep 10 Şubemiz</span>
+                  <span>Gaziantep 11 Şubemiz</span>
                   <ArrowRight className="h-4 w-4 text-[#e60000]" />
                 </Link>
               </div>

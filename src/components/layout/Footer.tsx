@@ -161,9 +161,12 @@ export function Footer({
                 className="h-7 w-auto max-w-[120px] object-contain"
               />
             ) : (
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e60000] text-white font-black text-sm">
-                {settings.brandName.charAt(0).toUpperCase()}
-              </span>
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src="/atik-iletisim-logo-beyaz.svg"
+                alt={settings.brandName}
+                className="h-8 w-auto max-w-[150px] object-contain"
+              />
             )}
             <span>
               © 2026 {settings.brandName} — {settings.siteUrl}

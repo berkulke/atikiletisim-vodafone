@@ -149,12 +149,17 @@ async function main() {
 
   await prisma.siteSettings.upsert({
     where: { id: "default" },
-    update: {},
+    update: {
+      phone: "+90 542 591 11 11",
+      whatsappPhone: "905425911111",
+    },
     create: {
       id: "default",
       brandName: "Atik İletişim",
       tagline: "Vodafone Yetkili Satış & İletişim Merkezi",
       siteUrl: "https://atikiletisim.com",
+      phone: "+90 542 591 11 11",
+      whatsappPhone: "905425911111",
       instagramUrl: "https://www.instagram.com/atikiletisim/",
       city: "Gaziantep",
       district: "Şahinbey",
@@ -165,31 +170,42 @@ async function main() {
   });
 
   const GAZIANTEP_BRANCHES = [
-    { name: "BALIKLI ŞUBESİ", district: "Şahinbey", sortOrder: 1 },
-    { name: "HEYKEL ŞUBESİ", district: "Şahinbey", sortOrder: 2 },
-    { name: "KARAGÖZ ŞUBESİ", district: "Şahinbey", sortOrder: 3 },
-    { name: "DÜZTEPE ŞUBESİ", district: "Şahinbey", sortOrder: 4 },
-    { name: "KARŞIYAKA ŞUBESİ", district: "Şehitkamil", sortOrder: 5 },
-    { name: "KAYAÖNÜ ŞUBESİ", district: "Şehitkamil", sortOrder: 6 },
-    { name: "GAZİKENT ŞUBESİ", district: "Şehitkamil", sortOrder: 7 },
-    { name: "CUMHURİYET ŞUBESİ", district: "Şahinbey", sortOrder: 8 },
-    { name: "KARATAŞ ŞUBESİ", district: "Şahinbey", sortOrder: 9 },
-    { name: "PRİMEMALL ŞUBESİ", district: "Şehitkamil", sortOrder: 10 },
+    { name: "BALIKLI ŞUBESİ", district: "Şahinbey", phone: "0547 342 00 04", sortOrder: 1 },
+    { name: "HEYKEL ŞUBESİ", district: "Şahinbey", phone: "0540 042 27 00", sortOrder: 2 },
+    { name: "KARAGÖZ ŞUBESİ", district: "Şahinbey", phone: "0542 542 42 42", sortOrder: 3 },
+    { name: "DÜZTEPE ŞUBESİ", district: "Şahinbey", phone: "0544 221 50 70", sortOrder: 4 },
+    { name: "KARŞIYAKA ŞUBESİ", district: "Şehitkamil", phone: "0544 428 25 32", sortOrder: 5 },
+    { name: "KAYAÖNÜ ŞUBESİ", district: "Şehitkamil", phone: "0541 372 64 14", sortOrder: 6 },
+    { name: "GAZİKENT ŞUBESİ", district: "Şehitkamil", phone: "0545 155 56 74", sortOrder: 7 },
+    { name: "CUMHURİYET ŞUBESİ", district: "Şahinbey", phone: "0540 014 10 10", sortOrder: 8 },
+    { name: "KARATAŞ ŞUBESİ", district: "Şahinbey", phone: "0541 560 97 44", sortOrder: 9 },
+    { name: "PRİMEMALL ŞUBESİ", district: "Şehitkamil", phone: "0545 819 18 07", sortOrder: 10 },
+    { name: "SANKO PARK ŞUBESİ", district: "Şehitkamil", phone: "0540 998 07 01", sortOrder: 11 },
   ];
 
-  const existingBranches = await prisma.branch.count();
-  if (existingBranches === 0) {
-    await prisma.branch.createMany({
-      data: GAZIANTEP_BRANCHES.map((b) => ({
-        name: b.name,
-        city: "Gaziantep",
-        district: b.district,
-        address: `${b.name.replace(" ŞUBESİ", "")} Mevkii, ${b.district} / Gaziantep`,
-        workingHours: "09:00 - 20:00",
-        sortOrder: b.sortOrder,
-        isActive: true,
-      })),
+  for (const b of GAZIANTEP_BRANCHES) {
+    const existing = await prisma.branch.findFirst({
+      where: { name: b.name },
     });
+    if (existing) {
+      await prisma.branch.update({
+        where: { id: existing.id },
+        data: { phone: b.phone, district: b.district, sortOrder: b.sortOrder, isActive: true },
+      });
+    } else {
+      await prisma.branch.create({
+        data: {
+          name: b.name,
+          city: "Gaziantep",
+          district: b.district,
+          phone: b.phone,
+          address: `${b.name.replace(" ŞUBESİ", "")} Mevkii, ${b.district} / Gaziantep`,
+          workingHours: "09:00 - 20:00",
+          sortOrder: b.sortOrder,
+          isActive: true,
+        },
+      });
+    }
   }
 
   await prisma.customPage.upsert({
