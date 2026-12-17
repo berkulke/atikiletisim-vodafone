@@ -19,12 +19,23 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
+  const baseUrl = settings.siteUrl.replace(/\/$/, "");
   return {
+    metadataBase: new URL(baseUrl),
     title: settings.seoTitle,
     description: settings.seoDescription,
     keywords: settings.seoKeywords.split(",").map((k) => k.trim()),
     alternates: {
-      canonical: settings.siteUrl,
+      canonical: baseUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.seoTitle,
+      description: settings.seoDescription,
     },
     ...(settings.faviconUrl
       ? {
@@ -71,27 +82,71 @@ async function ShellLayout({ children }: { children: React.ReactNode }) {
     getPublishedNavPages(),
   ]);
 
+  const baseUrl = settings.siteUrl.replace(/\/$/, "");
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: settings.brandName,
-    description: settings.seoDescription,
-    url: settings.siteUrl,
-    telephone: settings.phone,
-    email: settings.email,
-    sameAs: settings.instagramUrl ? [settings.instagramUrl] : [],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: settings.address,
-      addressLocality: settings.district,
-      addressRegion: settings.city,
-      addressCountry: "TR",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: settings.geoLatitude,
-      longitude: settings.geoLongitude,
-    },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${baseUrl}/#organization`,
+        name: settings.brandName,
+        url: baseUrl,
+        logo: `${baseUrl}/atik-iletisim-logo-koyu.svg`,
+        sameAs: settings.instagramUrl ? [settings.instagramUrl] : [],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: settings.phone,
+          contactType: "customer service",
+          areaServed: "TR",
+          availableLanguage: "Turkish",
+        },
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${baseUrl}/#localbusiness`,
+        name: settings.brandName,
+        description: settings.seoDescription,
+        url: baseUrl,
+        image: `${baseUrl}/icon-512.png`,
+        telephone: settings.phone,
+        email: settings.email,
+        priceRange: "₺₺",
+        sameAs: settings.instagramUrl ? [settings.instagramUrl] : [],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: settings.address,
+          addressLocality: settings.district,
+          addressRegion: settings.city,
+          addressCountry: "TR",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: settings.geoLatitude,
+          longitude: settings.geoLongitude,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            opens: "09:00",
+            closes: "20:00",
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: settings.brandName,
+        inLanguage: "tr-TR",
+        publisher: { "@id": `${baseUrl}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${baseUrl}/urunler?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
   };
 
   return (

@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "Vodafone Ev İnterneti Başvurusu | Fiber İnternet & 5G RedBox",
   description:
     "1000 Mbps'e varan Vodafone Fiber Ev İnterneti ve 5G RedBox paketlerini inceleyin, adresiniz için hemen ücretsiz kurulum başvurusu yapın.",
+  alternates: { canonical: "/evde-internet-fiber-basvuru" },
+  openGraph: {
+    title: "Vodafone Ev İnterneti Başvurusu | Fiber İnternet & 5G RedBox",
+    description:
+      "1000 Mbps'e varan fiber hızlar, ücretsiz modem & kurulum ve 30 gün iade garantisi.",
+    url: "/evde-internet-fiber-basvuru",
+  },
 };
 
 async function FiberApplicationContent() {

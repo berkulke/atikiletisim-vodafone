@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { Header, type NavPageItem } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/home/WhatsAppButton";
-import { TobiWidget } from "@/components/home/TobiWidget";
 import { CookieConsentBanner } from "@/components/layout/CookieConsentBanner";
 import { VisitorTracker } from "@/components/layout/VisitorTracker";
 import type { SiteSettingsDto } from "@/lib/settings";
@@ -36,7 +35,6 @@ export function StorefrontShell({
         message={settings.whatsappMessage}
         brandName={settings.brandName}
       />
-      <TobiWidget />
       <CookieConsentBanner cookiebotId={settings.cookiebotId} />
       <VisitorTracker />
     </>

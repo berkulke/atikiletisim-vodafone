@@ -1,9 +1,23 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { serializeProduct } from "@/lib/serializers";
 import { getOrSetCache } from "@/lib/redis";
 import { ProductCatalog } from "@/components/products/ProductCatalog";
+
+export const metadata: Metadata = {
+  title: "Telefonlar, Faturalı Tarifeler ve Ev İnterneti | Atik İletişim",
+  description:
+    "Faturaya ek 12 ay taksitli akıllı telefonlar, bol GB'lı Vodafone Red & FreeZone tarifeleri ve fiber ev interneti paketleri.",
+  alternates: { canonical: "/urunler" },
+  openGraph: {
+    title: "Telefonlar, Faturalı Tarifeler ve Ev İnterneti | Atik İletişim",
+    description:
+      "Faturaya ek akıllı telefonlar, mobil tarifeler ve fiber ev interneti paketleri.",
+    url: "/urunler",
+  },
+};
 
 async function ProductsContent({
   searchParamsPromise,

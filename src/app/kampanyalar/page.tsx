@@ -1,9 +1,23 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { serializeCampaign } from "@/lib/serializers";
 import { getOrSetCache } from "@/lib/redis";
 import { CampaignExplorer } from "@/components/campaigns/CampaignExplorer";
+
+export const metadata: Metadata = {
+  title: "Vodafone Kampanyaları & Fırsatlar | Atik İletişim",
+  description:
+    "Vodafone Red marka ayrıcalıkları, FreeZone gençlik fırsatları, faturalı ve faturasız mobil kampanyalar ile ev interneti avantajlarını keşfedin.",
+  alternates: { canonical: "/kampanyalar" },
+  openGraph: {
+    title: "Vodafone Kampanyaları & Fırsatlar | Atik İletişim",
+    description:
+      "Vodafone Red, FreeZone, faturalı/faturasız mobil ve fiber ev interneti kampanyaları.",
+    url: "/kampanyalar",
+  },
+};
 
 async function CampaignsContent({
   searchParamsPromise,

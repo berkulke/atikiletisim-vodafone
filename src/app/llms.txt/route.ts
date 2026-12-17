@@ -39,6 +39,12 @@ export async function GET() {
     `- Instagram: ${settings.instagramUrl}`,
     `- Çalışma Saatleri: ${settings.workingHours}`,
     "",
+    "## Önemli Sayfalar",
+    `- [Evde İnternet Fiber Başvuru](${baseUrl}/evde-internet-fiber-basvuru)`,
+    `- [Gaziantep Şubelerimiz](${baseUrl}/subelerimiz)`,
+    `- [Kampanyalar](${baseUrl}/kampanyalar)`,
+    `- [Tarifeler ve Cihazlar](${baseUrl}/urunler)`,
+    "",
     "## Öne Çıkan Ürünler ve Tarifeler",
     ...products.map(
       (p) => `- [${p.title}](${baseUrl}/urunler/${p.slug}) (${p.category}) — ${String(p.price)} TL`

@@ -20,12 +20,15 @@ export async function generateMetadata({
   if (!product || !product.isActive) {
     return { title: "Ürün Bulunamadı" };
   }
+  const canonicalUrl = `${settings.siteUrl.replace(/\/$/, "")}/urunler/${product.slug}`;
   return {
     title: `${product.title} | ${settings.brandName}`,
     description: product.subtitle || product.description.slice(0, 155),
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title: product.title,
       description: product.description.slice(0, 155),
+      url: canonicalUrl,
       images: [{ url: product.imageUrl }],
     },
   };
@@ -48,24 +51,37 @@ async function ProductDetailContent({
     notFound();
   }
 
+  const baseUrl = settings.siteUrl.replace(/\/$/, "");
   const dto = serializeProduct(product);
   const productJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: dto.title,
-    description: dto.description,
-    image: dto.imageUrl,
-    brand: { "@type": "Brand", name: dto.brand },
-    offers: {
-      "@type": "Offer",
-      url: `${settings.siteUrl.replace(/\/$/, "")}/urunler/${dto.slug}`,
-      priceCurrency: "TRY",
-      price: dto.price,
-      availability:
-        dto.stock > 0
-          ? "https://schema.org/InStock"
-          : "https://schema.org/OutOfStock",
-    },
+    "@graph": [
+      {
+        "@type": "Product",
+        name: dto.title,
+        description: dto.description,
+        image: dto.imageUrl,
+        brand: { "@type": "Brand", name: dto.brand },
+        offers: {
+          "@type": "Offer",
+          url: `${baseUrl}/urunler/${dto.slug}`,
+          priceCurrency: "TRY",
+          price: dto.price,
+          availability:
+            dto.stock > 0
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Ürünler & Tarifeler", item: `${baseUrl}/urunler` },
+          { "@type": "ListItem", position: 3, name: dto.title, item: `${baseUrl}/urunler/${dto.slug}` },
+        ],
+      },
+    ],
   };
 
   return (

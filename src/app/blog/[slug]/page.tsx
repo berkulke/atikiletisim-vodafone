@@ -21,12 +21,16 @@ export async function generateMetadata({
   if (!post || !post.isPublished) {
     return { title: "Yazı Bulunamadı" };
   }
+  const canonicalUrl = `${settings.siteUrl.replace(/\/$/, "")}/blog/${post.slug}`;
   return {
     title: post.metaTitle || `${post.title} | ${settings.brandName}`,
     description: post.metaDescription || post.excerpt,
+    alternates: { canonical: canonicalUrl },
     openGraph: {
+      type: "article",
       title: post.title,
       description: post.excerpt,
+      url: canonicalUrl,
       ...(post.coverImageUrl ? { images: [{ url: post.coverImageUrl }] } : {}),
     },
   };
@@ -39,13 +43,46 @@ async function BlogDetailContent({
 }) {
   await connection();
   const { slug } = await paramsPromise;
-  const post = await prisma.blogPost.findUnique({ where: { slug } });
+  const [post, settings] = await Promise.all([
+    prisma.blogPost.findUnique({ where: { slug } }),
+    getSiteSettings(),
+  ]);
   if (!post || !post.isPublished) {
     notFound();
   }
 
+  const baseUrl = settings.siteUrl.replace(/\/$/, "");
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: new Date(post.publishedAt).toISOString(),
+        dateModified: new Date(post.updatedAt).toISOString(),
+        author: { "@type": "Person", name: post.author },
+        publisher: { "@type": "Organization", name: settings.brandName },
+        mainEntityOfPage: `${baseUrl}/blog/${post.slug}`,
+        ...(post.coverImageUrl ? { image: post.coverImageUrl } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${baseUrl}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: `${baseUrl}/blog/${post.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="mx-auto max-w-4xl px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Link
         href="/blog"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#666666] hover:text-[#e60000] mb-6"
