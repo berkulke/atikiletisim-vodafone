@@ -67,7 +67,12 @@ async function BranchesContent() {
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {branches.map((branch) => {
-              const waNumber = (branch.whatsappPhone || settings.whatsappPhone).replace(/\D/g, "");
+              const rawWa = (branch.whatsappPhone || branch.phone || settings.whatsappPhone).replace(/\D/g, "");
+              const waNumber = rawWa.startsWith("0")
+                ? `9${rawWa}`
+                : rawWa.length === 10 && rawWa.startsWith("5")
+                  ? `90${rawWa}`
+                  : rawWa;
               const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
                 `Merhaba, ${branch.name} şubeniz hakkında bilgi almak istiyorum.`
               )}`;

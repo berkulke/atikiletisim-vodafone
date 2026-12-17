@@ -170,17 +170,17 @@ async function main() {
   });
 
   const GAZIANTEP_BRANCHES = [
-    { name: "BALIKLI ŞUBESİ", district: "Şahinbey", phone: "0547 342 00 04", sortOrder: 1 },
-    { name: "HEYKEL ŞUBESİ", district: "Şahinbey", phone: "0540 042 27 00", sortOrder: 2 },
-    { name: "KARAGÖZ ŞUBESİ", district: "Şahinbey", phone: "0542 542 42 42", sortOrder: 3 },
-    { name: "DÜZTEPE ŞUBESİ", district: "Şahinbey", phone: "0544 221 50 70", sortOrder: 4 },
-    { name: "KARŞIYAKA ŞUBESİ", district: "Şehitkamil", phone: "0544 428 25 32", sortOrder: 5 },
-    { name: "KAYAÖNÜ ŞUBESİ", district: "Şehitkamil", phone: "0541 372 64 14", sortOrder: 6 },
-    { name: "GAZİKENT ŞUBESİ", district: "Şehitkamil", phone: "0545 155 56 74", sortOrder: 7 },
-    { name: "CUMHURİYET ŞUBESİ", district: "Şahinbey", phone: "0540 014 10 10", sortOrder: 8 },
-    { name: "KARATAŞ ŞUBESİ", district: "Şahinbey", phone: "0541 560 97 44", sortOrder: 9 },
-    { name: "PRİMEMALL ŞUBESİ", district: "Şehitkamil", phone: "0545 819 18 07", sortOrder: 10 },
-    { name: "SANKO PARK ŞUBESİ", district: "Şehitkamil", phone: "0540 998 07 01", sortOrder: 11 },
+    { name: "BALIKLI ŞUBESİ", district: "Şahinbey", phone: "0547 342 00 04", whatsappPhone: "905473420004", sortOrder: 1 },
+    { name: "HEYKEL ŞUBESİ", district: "Şahinbey", phone: "0540 042 27 00", whatsappPhone: "905400422700", sortOrder: 2 },
+    { name: "KARAGÖZ ŞUBESİ", district: "Şahinbey", phone: "0542 542 42 42", whatsappPhone: "905425424242", sortOrder: 3 },
+    { name: "DÜZTEPE ŞUBESİ", district: "Şahinbey", phone: "0544 221 50 70", whatsappPhone: "905442215070", sortOrder: 4 },
+    { name: "KARŞIYAKA ŞUBESİ", district: "Şehitkamil", phone: "0544 428 25 32", whatsappPhone: "905444282532", sortOrder: 5 },
+    { name: "KAYAÖNÜ ŞUBESİ", district: "Şehitkamil", phone: "0541 372 64 14", whatsappPhone: "905413726414", sortOrder: 6 },
+    { name: "GAZİKENT ŞUBESİ", district: "Şehitkamil", phone: "0545 155 56 74", whatsappPhone: "905451555674", sortOrder: 7 },
+    { name: "CUMHURİYET ŞUBESİ", district: "Şahinbey", phone: "0540 014 10 10", whatsappPhone: "905400141010", sortOrder: 8 },
+    { name: "KARATAŞ ŞUBESİ", district: "Şahinbey", phone: "0541 560 97 44", whatsappPhone: "905415609744", sortOrder: 9 },
+    { name: "PRİMEMALL ŞUBESİ", district: "Şehitkamil", phone: "0545 819 18 07", whatsappPhone: "905458191807", sortOrder: 10 },
+    { name: "SANKO PARK ŞUBESİ", district: "Şehitkamil", phone: "0540 998 07 01", whatsappPhone: "905409980701", sortOrder: 11 },
   ];
 
   for (const b of GAZIANTEP_BRANCHES) {
@@ -190,7 +190,13 @@ async function main() {
     if (existing) {
       await prisma.branch.update({
         where: { id: existing.id },
-        data: { phone: b.phone, district: b.district, sortOrder: b.sortOrder, isActive: true },
+        data: {
+          phone: b.phone,
+          whatsappPhone: b.whatsappPhone,
+          district: b.district,
+          sortOrder: b.sortOrder,
+          isActive: true,
+        },
       });
     } else {
       await prisma.branch.create({
@@ -199,6 +205,7 @@ async function main() {
           city: "Gaziantep",
           district: b.district,
           phone: b.phone,
+          whatsappPhone: b.whatsappPhone,
           address: `${b.name.replace(" ŞUBESİ", "")} Mevkii, ${b.district} / Gaziantep`,
           workingHours: "09:00 - 20:00",
           sortOrder: b.sortOrder,
