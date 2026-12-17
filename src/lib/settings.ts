@@ -47,7 +47,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDto = {
   geoLatitude: "41.0082",
   geoLongitude: "28.9784",
   workingHours: "Hafta içi & Cumartesi: 09:00 - 20:00",
-  seoTitle: "Atik İletişim | Vodafone Türkiye Tarifeler, Cihazlar ve Kampanyalar",
+  seoTitle: "Atik İletişim | Vodafone Tarifeler ve Cihazlar",
   seoDescription:
     "Atik İletişim güvencesiyle en yeni akıllı telefonlar, faturalı Vodafone tarifeleri, fiber ev interneti ve güncel kampanyalar.",
   seoKeywords:

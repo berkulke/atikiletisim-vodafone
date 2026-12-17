@@ -65,7 +65,14 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: settings.brandName,
       locale: "tr_TR",
       type: "website",
-      ...(settings.ogImageUrl ? { images: [{ url: settings.ogImageUrl }] } : {}),
+      images: [
+        {
+          url: settings.ogImageUrl || `${baseUrl}/icon-512.png`,
+          width: 512,
+          height: 512,
+          alt: settings.brandName,
+        },
+      ],
     },
     other: {
       "geo.region": settings.geoRegion,

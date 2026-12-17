@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Vodafone Red, FreeZone, faturalı/faturasız mobil ve fiber ev interneti kampanyaları.",
     url: "/kampanyalar",
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Atik İletişim" }],
   },
 };
 

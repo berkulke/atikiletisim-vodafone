@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Faturaya ek akıllı telefonlar, mobil tarifeler ve fiber ev interneti paketleri.",
     url: "/urunler",
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Atik İletişim" }],
   },
 };
 

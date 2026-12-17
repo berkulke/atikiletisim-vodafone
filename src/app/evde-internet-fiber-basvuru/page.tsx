@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "1000 Mbps'e varan fiber hızlar, ücretsiz modem & kurulum ve 30 gün iade garantisi.",
     url: "/evde-internet-fiber-basvuru",
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Atik İletişim" }],
   },
 };
 
