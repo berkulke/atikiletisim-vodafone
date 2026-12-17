@@ -48,13 +48,13 @@ export async function generateMetadata(): Promise<Metadata> {
       : {
           icons: {
             icon: [
-              { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
-              { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
-              { url: "/favicon.svg?v=2", type: "image/svg+xml" },
-              { url: "/favicon.ico?v=2" },
+              { url: "/favicon-32x32.png?v=3", sizes: "32x32", type: "image/png" },
+              { url: "/favicon-16x16.png?v=3", sizes: "16x16", type: "image/png" },
+              { url: "/favicon.svg?v=3", type: "image/svg+xml" },
+              { url: "/favicon.ico?v=3" },
             ],
-            shortcut: "/favicon.ico?v=2",
-            apple: "/apple-touch-icon.png?v=2",
+            shortcut: "/favicon.ico?v=3",
+            apple: "/apple-touch-icon.png?v=3",
           },
         }),
     manifest: "/site.webmanifest",
