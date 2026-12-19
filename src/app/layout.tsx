@@ -4,12 +4,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { StorefrontShell } from "@/components/layout/StorefrontShell";
-import { Footer } from "@/components/layout/Footer";
-import {
-  DEFAULT_SITE_SETTINGS,
-  getPublishedNavPages,
-  getSiteSettings,
-} from "@/lib/settings";
+import { getPublishedNavPages, getSiteSettings } from "@/lib/settings";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -179,11 +174,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#f4f4f4] text-[#333333]">
         <Suspense
           fallback={
-            <CartProvider>
+            <>
               <div className="h-[104px] bg-white border-b border-neutral-200" />
-              <main className="flex-1">{children}</main>
-              <Footer settings={DEFAULT_SITE_SETTINGS} />
-            </CartProvider>
+              <div className="flex-1" />
+            </>
           }
         >
           <ShellLayout>{children}</ShellLayout>
