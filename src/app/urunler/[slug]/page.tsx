@@ -53,26 +53,59 @@ async function ProductDetailContent({
 
   const baseUrl = settings.siteUrl.replace(/\/$/, "");
   const dto = serializeProduct(product);
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
+  const isService = dto.category === "TARIFF" || dto.category === "HOME_INTERNET";
+  const isRefurbished = /2\.?\s*el|yenilenmiş/i.test(dto.title);
+
+  const mainEntity = isService
+    ? {
+        "@type": "Service",
+        name: dto.title,
+        description: dto.description,
+        serviceType: dto.category === "TARIFF" ? "Mobil Tarife" : "Ev İnterneti",
+        provider: {
+          "@type": "Organization",
+          name: settings.brandName,
+          url: baseUrl,
+        },
+        areaServed: "TR",
+        offers: {
+          "@type": "Offer",
+          url: `${baseUrl}/urunler/${dto.slug}`,
+          priceCurrency: "TRY",
+          price: dto.price,
+        },
+      }
+    : {
         "@type": "Product",
         name: dto.title,
         description: dto.description,
         image: dto.imageUrl,
+        sku: dto.slug,
         brand: { "@type": "Brand", name: dto.brand },
         offers: {
           "@type": "Offer",
           url: `${baseUrl}/urunler/${dto.slug}`,
           priceCurrency: "TRY",
           price: dto.price,
+          priceValidUntil: "2027-12-31",
+          itemCondition: isRefurbished
+            ? "https://schema.org/RefurbishedCondition"
+            : "https://schema.org/NewCondition",
           availability:
             dto.stock > 0
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",
+          seller: {
+            "@type": "Organization",
+            name: settings.brandName,
+          },
         },
-      },
+      };
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      mainEntity,
       {
         "@type": "BreadcrumbList",
         itemListElement: [
